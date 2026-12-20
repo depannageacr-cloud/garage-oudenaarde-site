@@ -6,6 +6,8 @@ RewriteEngine On
 RewriteRule ^\.git(?:/|$) - [F,L]
 RewriteRule ^website\.zip\.b64$ - [F,L]
 RewriteRule ^\.well-known/acme-challenge/ - [L]
+# Consolidate the legacy homepage URL reported as 404 in Search Console.
+RewriteRule ^home/?$ https://www.garageindebuurt.be/ [R=301,L,NE]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^www\.garageindebuurt\.be$ [NC]
 RewriteRule ^ https://www.garageindebuurt.be%{REQUEST_URI} [R=301,L,NE]
